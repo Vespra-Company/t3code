@@ -1,0 +1,20 @@
+# Builds and runs this fork on one Docker host (Dokploy "Compose Path" default is this file).
+# Includes Claude Code and Codex in the image you build here. Published images (see fork/) never do.
+# Only listens on the host's loopback; put a Cloudflare tunnel with Access (or Tailscale) in front.
+services:
+  t3:
+    build:
+      context: .
+      dockerfile: fork/Dockerfile
+      target: agents
+    image: agent-console:local
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3773:3773"
+    volumes:
+      - t3-home:/home/node # database, sessions, agent sign-ins, git config
+      - t3-workspace:/workspace # demo repo, projects and worktrees
+volumes:
+  t3-home:
+  t3-workspace:
